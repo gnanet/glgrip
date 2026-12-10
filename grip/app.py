@@ -27,13 +27,13 @@ from flask import (
     send_from_directory, url_for)
 
 from . import __version__
-from .assets import GitHubAssetManager, ReadmeAssetManager
+from .assets import GitHubAssetManager, ReadmeAssetManager, GitLabAssetManager
 from .browser import start_browser_when_ready
 from .constants import (
-    DEFAULT_GRIPHOME, DEFAULT_GRIPURL, STYLE_ASSET_URLS_INLINE_FORMAT)
+    DEFAULT_GRIPHOME, DEFAULT_GRIPURL, STYLE_ASSET_URLS_INLINE_FORMAT, DEFAULT_API_URL, DEFAULT_GITLAB_API_URL)
 from .exceptions import AlreadyRunningError, ReadmeNotFoundError
 from .readers import DirectoryReader
-from .renderers import GitHubRenderer, ReadmeRenderer
+from .renderers import GitHubRenderer, ReadmeRenderer, GitLabRenderer, OfflineRenderer
 
 
 class Grip(Flask):
@@ -92,6 +92,30 @@ class Grip(Flask):
             password = self.config['PASSWORD']
             if username or password:
                 auth = (username or '', password or '')
+
+        api_url = DEFAULT_API_URL
+        render_backend = 'github'
+        self.render_backend = render_backend
+
+        if self.config['RENDER_BACKEND'] is not None:
+            render_backend = self.config['RENDER_BACKEND']
+            self.render_backend = render_backend
+
+        if self.config['API_URL'] is not None:
+            api_url=self.config['API_URL']
+
+        if render_backend == 'github':
+            renderer = GitHubRenderer(api_url=api_url)
+        elif render_backend == 'gitlab':
+            if api_url == DEFAULT_API_URL:
+                api_url = DEFAULT_GITLAB_API_URL
+
+            if self.config['CONTEXT'] is not None:
+                renderer = GitLabRenderer(context=self.config['CONTEXT'], api_url=api_url)
+            else:
+                renderer = GitLabRenderer(api_url=api_url)
+        elif render_backend == 'gitlab':
+            renderer = OfflineRenderer()
 
         # Thread-safe event to signal to the polling threads to exit
         self._run_mutex = threading.Lock()
@@ -225,6 +249,7 @@ class Grip(Flask):
         return render_template(
             'index.html', filename=self.reader.filename_for(subpath),
             title=self.title, content=content, favicon=favicon,
+            render_backend=self.render_backend,
             user_content=self.renderer.user_content,
             wide_style=self.render_wide, style_urls=self.assets.style_urls,
             styles=self.assets.styles, autorefresh_url=autorefresh_url,
@@ -369,7 +394,24 @@ class Grip(Flask):
 
         This is only used if renderer is set to None in the constructor.
         """
-        return GitHubRenderer(api_url=self.config['API_URL'])
+
+        if self.config['RENDER_BACKEND'] is not None:
+            render_backend = self.config['RENDER_BACKEND']
+        else:
+            render_backend = 'github'
+
+        if render_backend == 'github':
+            return GitHubRenderer(api_url=self.config['API_URL'])
+        elif render_backend == 'gitlab':
+            if self.config['API_URL'] is not None and self.config['CONTEXT'] is not None:
+                return GitLabRenderer(context=self.config['CONTEXT'], api_url=self.config['API_URL'])
+            elif self.config['API_URL'] is not None:
+                return GitLabRenderer(api_url=self.config['API_URL'])
+        elif render_backend == 'offline':
+            if self.config['CONTEXT'] is not None:
+                return OfflineRenderer(context=self.config['CONTEXT'])
+            else:
+                return OfflineRenderer()
 
     def default_asset_manager(self):
         """

@@ -1,14 +1,14 @@
-Grip -- GitHub Readme Instant Preview
+Grip -- GitHub / GitLab Readme Instant Preview
 =====================================
 
 [![Current version on PyPI](http://img.shields.io/pypi/v/grip.svg)][pypi]
 [![Say Thanks!](https://img.shields.io/badge/Say%20Thanks-!-1EAEDB.svg)](https://saythanks.io/to/joeyespo)
 
-Render local readme files before sending off to GitHub.
+Render local readme files before sending off to GitHub / GitLab
 
 Grip is a command-line server application written in Python that uses the
 [GitHub markdown API][markdown] to render a local readme file. The styles
-and rendering come directly from GitHub, so you'll know exactly how it will appear.
+and rendering come directly from GitHub / GitLab, so you'll know exactly how it will appear.
 Changes you make to the Readme will be instantly reflected in the browser without
 requiring a page refresh.
 
@@ -17,7 +17,7 @@ Motivation
 ----------
 
 Sometimes you just want to see the exact readme
-result before committing and pushing to GitHub.
+result before committing and pushing to GitHub/GitLab.
 
 Especially when doing [Readme-driven development][rdd].
 
@@ -243,18 +243,20 @@ To customize Grip, create `~/.grip/settings.py`, then add one or more of the fol
 - `PORT`: The port to use when not provided as a CLI argument, `6419` by default
 - `DEBUG`: Whether to use Flask's debugger when an error happens, `False` by default
 - `DEBUG_GRIP`: Prints extended information when an error happens, `False` by default
-- `API_URL`: Base URL for the github API, for example that of a Github Enterprise instance. `https://api.github.com` by default
+- `RENDER_BACKEND`: set to `'github'` / `'gitlab'` / `'offline'`,  `None` by default means `'github'`
+- `API_URL`: Base URL for the github/gitlab API, for example that of a Github Enterprise / Private GitLab instance. `https://api.github.com` by default
+- `CONTEXT`: The repository context, `None` by default
 - `CACHE_DIRECTORY`: The directory, relative to `~/.grip`, to place cached assets (this gets run through the following filter: `CACHE_DIRECTORY.format(version=__version__)`), `'cache-{version}'` by default
 - `AUTOREFRESH`: Whether to automatically refresh the Readme content when the file changes, `True` by default
 - `QUIET`: Do not print extended information, `False` by default
 - `STYLE_URLS`: Additional URLs that will be added to the rendered page, `[]` by default
 - `USERNAME`: The username to use when not provided as a CLI argument, `None` by default
-- `PASSWORD`: The password or [personal access token][] to use when not provided as a CLI argument (*Please don't save your passwords here.* Instead, use an access token or drop in this code [grab your password from a password manager][keychain-access]), `None` by default
+- `PASSWORD`: The password or [personal access token][] **(requirement for GitLab)** to use when not provided as a CLI argument (*Please don't save your passwords here.* Instead, use an access token or drop in this code [grab your password from a password manager][keychain-access]), `None` by default
 
 Note that this is a Python file. If you see `'X' is not defined` errors, you
 may have overlooked some quotes. For example:
 
-```py
+```python
 USERNAME = 'your-username'
 PASSWORD = 'your-personal-access-token'
 ```
@@ -316,7 +318,7 @@ Runs a local server and renders the Readme file located
 at `path` when visited in the browser.
 
 ```python
-serve(path=None, host=None, port=None, user_content=False, context=None, username=None, password=None, render_offline=False, render_wide=False, render_inline=False, api_url=None, title=None, autorefresh=True, browser=False, grip_class=None)
+serve(path=None, host=None, port=None, user_content=False, context=None, username=None, password=None, render_backend='github', render_wide=False, render_inline=False, api_url=None, title=None, autorefresh=True, browser=False, theme='light', grip_class=None)
 ```
 
 - `path`: The filename to render, or the directory containing your Readme file, defaulting to the current working directory
@@ -326,14 +328,15 @@ serve(path=None, host=None, port=None, user_content=False, context=None, usernam
 - `context`: The project context to use when `user_content` is true, which
              takes the form of `username/project`
 - `username`: The user to authenticate with GitHub to extend the API limit
-- `password`: The password to authenticate with GitHub to extend the API limit
-- `render_offline`: Whether to render locally using [Python-Markdown][] (Note: this is a work in progress)
+- `password`: The password to authenticate with GitHub to extend the API limit, for GitLab an access token is **required**
+- `render_backend`: Whether to render `github` / `gitlab` / `offline` locally using [Python-Markdown][] (Note: this is a work in progress)
 - `render_wide`: Whether to render a wide page, `False` by default (this has no effect when used with `user_content`)
 - `render_inline`: Whether to inline the styles within the HTML file
-- `api_url`: A different base URL for the github API, for example that of a Github Enterprise instance. The default is the public API https://api.github.com.
+- `api_url`: A different base URL for the github/gitlab API, for example that of a Github Enterprise / Private GitLab instance. The default is the public API `https://api.github.com`
 - `title`: The page title, derived from `path` by default
 - `autorefresh`: Automatically update the rendered content when the Readme file changes, `True` by default
 - `browser`: Open a tab in the browser after the server starts., `False` by default
+- `theme`: Theme to view markdown file (light mode or dark mode). Valid options ("light", "dark"). Default: "light".
 - `grip_class`: Use a custom [Grip class](#class-gripflask)
 
 
@@ -342,7 +345,7 @@ serve(path=None, host=None, port=None, user_content=False, context=None, usernam
 Writes the specified Readme file to an HTML file with styles and assets inlined.
 
 ```python
-export(path=None, user_content=False, context=None, username=None, password=None, render_offline=False, render_wide=False, render_inline=True, out_filename=None, api_url=None, title=None, quiet=None, theme='light', grip_class=None)
+export(path=None, user_content=False, context=None, username=None, password=None, render_backend='github', render_wide=False, render_inline=True, out_filename=None, api_url=None, title=None, quiet=None, theme='light', grip_class=None)
 ```
 
 - `path`: The filename to render, or the directory containing your Readme file, defaulting to the current working directory
@@ -350,12 +353,12 @@ export(path=None, user_content=False, context=None, username=None, password=None
 - `context`: The project context to use when `user_content` is true, which
              takes the form of `username/project`
 - `username`: The user to authenticate with GitHub to extend the API limit
-- `password`: The password to authenticate with GitHub to extend the API limit
-- `render_offline`: Whether to render locally using [Python-Markdown][] (Note: this is a work in progress)
+- `password`: The password to authenticate with GitHub to extend the API limit, for GitLab an access token is **required**
+- `render_backend`: Whether to render `github` / `gitlab` / `offline` locally using [Python-Markdown][] (Note: this is a work in progress)
 - `render_wide`: Whether to render a wide page, `False` by default (this has no effect when used with `user_content`)
 - `render_inline`: Whether to inline the styles within the HTML file (Note: unlike the other API functions, this defaults to `True`)
 - `out_filename`: The filename to write to, `<in_filename>.html` by default
-- `api_url`: A different base URL for the github API, for example that of a Github Enterprise instance. The default is the public API https://api.github.com.
+- `api_url`: A different base URL for the github/gitlab API, for example that of a Github Enterprise / Private GitLab instance. The default is the public API `https://api.github.com`
 - `title`: The page title, derived from `path` by default
 - `quiet`: Do not print to the terminal
 - `theme`: Theme to view markdown file (light mode or dark mode). Valid options ("light", "dark"). Default: "light".
@@ -369,7 +372,7 @@ This is the same app used by `serve` and `export` and initializes the cache,
 using the cached styles when available.
 
 ```python
-create_app(path=None, user_content=False, context=None, username=None, password=None, render_offline=False, render_wide=False, render_inline=False, api_url=None, title=None, text=None, grip_class=None)
+create_app(path=None, user_content=False, context=None, username=None, password=None, render_backend='github', render_wide=False, render_inline=False, api_url=None, title=None, text=None, theme='light', grip_class=None)
 ```
 
 - `path`: The filename to render, or the directory containing your Readme file, defaulting to the current working directory
@@ -377,13 +380,14 @@ create_app(path=None, user_content=False, context=None, username=None, password=
 - `context`: The project context to use when `user_content` is true, which
              takes the form of `username/project`
 - `username`: The user to authenticate with GitHub to extend the API limit
-- `password`: The password to authenticate with GitHub to extend the API limit
-- `render_offline`: Whether to render locally using [Python-Markdown][] (Note: this is a work in progress)
+- `password`: The password to authenticate with GitHub to extend the API limit, for GitLab an access token is **required**
+- `render_backend`: Whether to render `github` / `gitlab` / `offline` locally using [Python-Markdown][] (Note: this is a work in progress)
 - `render_wide`: Whether to render a wide page, `False` by default (this has no effect when used with `user_content`)
 - `render_inline`: Whether to inline the styles within the HTML file
-- `api_url`: A different base URL for the github API, for example that of a Github Enterprise instance. The default is the public API https://api.github.com.
+- `api_url`: A different base URL for the github/gitlab API, for example that of a Github Enterprise / Private GitLab instance. The default is the public API `https://api.github.com`
 - `title`: The page title, derived from `path` by default
 - `text`: A string or stream of Markdown text to render instead of being loaded from `path` (Note: `path` can be used to set the page title)
+- `theme`: Theme to view markdown file (light mode or dark mode). Valid options ("light", "dark"). Default: "light".
 - `grip_class`: Use a custom [Grip class](#class-gripflask)
 
 
@@ -405,7 +409,7 @@ render_app(app, route='/')
 Renders the specified markdown text without caching.
 
 ```python
-render_content(text, user_content=False, context=None, username=None, password=None, render_offline=False, api_url=None, title=None)
+render_content(text, user_content=False, context=None, username=None, password=None, render_backend='github', api_url=None, title=None)
 ```
 
 - `text`: The Markdown text to render
@@ -413,9 +417,9 @@ render_content(text, user_content=False, context=None, username=None, password=N
 - `context`: The project context to use when `user_content` is true, which
              takes the form of `username/project`
 - `username`: The user to authenticate with GitHub to extend the API limit
-- `password`: The password to authenticate with GitHub to extend the API limit
-- `render_offline`: Whether to render locally using [Python-Markdown][] (Note: this is a work in progress)
-- `api_url`: A different base URL for the github API, for example that of a Github Enterprise instance. This is required when not using the offline renderer.
+- `password`: The password to authenticate with GitHub to extend the API limit, for GitLab an access token is **required**
+- `render_backend`: Whether to render `github` / `gitlab` / `offline` locally using [Python-Markdown][] (Note: this is a work in progress)
+- `api_url`: A different base URL for the github/gitlab API, for example that of a Github Enterprise / Private GitLab instance. This is required when not using the offline renderer.
 - `title`: The page title, derived from `path` by default
 
 
@@ -425,7 +429,7 @@ Renders the markdown from the specified path or text, without caching,
 and returns an HTML page that resembles the GitHub Readme view.
 
 ```python
-render_page(path=None, user_content=False, context=None, username=None, password=None, render_offline=False, render_wide=False, render_inline=False, api_url=None, title=None, text=None, quiet=None, theme='light', grip_class=None)
+render_page(path=None, user_content=False, context=None, username=None, password=None, render_backend='github', render_wide=False, render_inline=False, api_url=None, title=None, text=None, quiet=None, theme='light', grip_class=None)
 ```
 
 - `path`: The path to use for the page title, rendering `'README.md'` if None
@@ -433,11 +437,11 @@ render_page(path=None, user_content=False, context=None, username=None, password
 - `context`: The project context to use when `user_content` is true, which
              takes the form of `username/project`
 - `username`: The user to authenticate with GitHub to extend the API limit
-- `password`: The password to authenticate with GitHub to extend the API limit
-- `render_offline`: Whether to render offline using [Python-Markdown][] (Note: this is a work in progress)
+- `password`: The password to authenticate with GitHub to extend the API limit, for GitLab an access token is **required**
+- `render_backend`: Whether to render `github` / `gitlab` / `offline` locally using [Python-Markdown][] (Note: this is a work in progress)
 - `render_wide`: Whether to render a wide page, `False` by default (this has no effect when used with `user_content`)
 - `render_inline`: Whether to inline the styles within the HTML file
-- `api_url`: A different base URL for the github API, for example that of a Github Enterprise instance. The default is the public API https://api.github.com.
+- `api_url`: A different base URL for the github/gitlab API, for example that of a Github Enterprise / Private GitLab instance. The default is the public API `https://api.github.com`
 - `title`: The page title, derived from `path` by default
 - `text`: A string or stream of Markdown text to render instead of being loaded from `path` (Note: `path` can be used to set the page title)
 - `quiet`: Do not print to the terminal
@@ -573,6 +577,12 @@ Manages the style and font assets rendered with Readme pages. Set cache_path to
 None to disable caching.
 
 
+#### class GitLabAssetManager(ReadmeAssetManager)
+
+Manages the style and font assets rendered with Readme pages. Set cache_path to
+None to disable caching.
+
+
 #### class ReadmeReader(object)
 
 Reads Readme content from a URL subpath. This is an abstract base class.
@@ -624,6 +634,16 @@ Renders the specified Readme using the GitHub Markdown API.
 
 ```python
 GitHubRenderer(user_content=None, context=None, api_url=None, raw=None)
+```
+
+
+#### class GitLabRenderer(ReadmeRenderer)
+
+Renders the specified Readme using the GitLab Markdown API (/api/v4/markdown).
+**IMPORTANT: Use of an access token is required**
+
+```python
+GitLabRenderer(user_content=None, context=None, api_url=None, raw=None)
 ```
 
 
@@ -705,6 +725,15 @@ The default app_url value:
 
 ```python
 DEFAULT_API_URL = 'https://api.github.com'
+```
+
+
+#### DEFAULT_GITLAB_API_URL
+
+The default app_url value:
+
+```python
+DEFAULT_GITLAB_API_URL = 'https://gitlab.com'
 ```
 
 

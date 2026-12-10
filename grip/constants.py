@@ -22,9 +22,14 @@ DEFAULT_GRIPURL = '/__/grip'
 # The public GitHub API
 DEFAULT_API_URL = 'https://api.github.com'
 
+# The public GitLab API
+DEFAULT_GITLAB_API_URL = 'https://gitlab.com'
+
 
 # Style parsing
-STYLE_URLS_SOURCE = 'https://github.com/joeyespo/grip'
+# STYLE_URLS_SOURCE = 'https://github.com/joeyespo/grip'
+
+STYLE_URLS_SOURCE = 'https://raw.githubusercontent.com/gnanet/glgrip/refs/heads/glgrip/docs/github-markdown-css.html'
 # Note: Using a list in case the implementation limitation is a problem
 # https://docs.python.org/3/library/re.html#re.findall
 STYLE_URLS_RES = [

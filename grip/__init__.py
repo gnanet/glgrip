@@ -39,10 +39,10 @@ __all__ = [
     'STYLE_ASSET_URLS_RE', 'STYLE_ASSET_URLS_SUB_FORMAT', 'STYLE_URLS_RES',
     'STYLE_URLS_SOURCE', 'SUPPORTED_EXTENSIONS', 'SUPPORTED_TITLES',
 
-    'AlreadyRunningError', 'DirectoryReader', 'GitHubAssetManager',
-    'GitHubRenderer', 'Grip', 'OfflineRenderer', 'ReadmeNotFoundError',
+    'AlreadyRunningError', 'DirectoryReader', 'GitHubAssetManager', 'GitLabAssetManager',
+    'GitHubRenderer', 'GitLabRenderer', 'Grip', 'OfflineRenderer', 'ReadmeNotFoundError',
     'ReadmeAssetManager', 'ReadmeReader', 'ReadmeRenderer', 'StdinReader',
-    'TextReader',
+    'TextReader'
 
     'clear_cache', 'create_app', 'export', 'main', 'render_content',
     'render_page', 'serve',

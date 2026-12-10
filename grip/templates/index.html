@@ -6,7 +6,25 @@
   {%- for style_url in style_urls %}
   <link rel="stylesheet" href="{{ style_url }}" />
   {%- endfor %}
+{%- if render_backend == 'gitlab' %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='gitlab/gl-application.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='gitlab/gl-fonts.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='gitlab/gl-page_bundles-project.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='gitlab/gl-page_bundles-tree.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='gitlab/gl-tailwind_cqs.css') }}" />
+{%- else %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='github/gh-rendered-markdown-DiFXZHgn.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='github/gh-index-WUyAu2MH.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='github/gh-index-BIRo2jLl.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='github/gh-index-CG2dkp66.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='github/gh-index-Bo6mD8QV.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='github/gh-light-Az9Ud4P0.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='github/gh-dark-DeeaFiWu.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='github/gh-primer-react-7vjMlfH9.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='github/gh-ReposOverviewPage.css') }}" />
+{%- endif %}
   <link rel="stylesheet" href="{{ url_for('static', filename='octicons/octicons.css') }}" />
+
   {%- if styles %}
   <style>
     {%- for style in styles %}
@@ -101,6 +119,47 @@
 {%- endblock -%}
 
 {%- block page -%}
+{% if render_backend == 'gitlab' %}
+<div id="preview-page" class="preview-page container-fluid container-limited project-highlight-puc" data-autorefresh-url="{{ autorefresh_url if autorefresh_url }}">
+    <main class="content gl-@container/panel gl-pb-3" id="content-body" itemscope itemtype="http://schema.org/SoftwareSourceCode">
+    <div id="js-drawer-container"></div><!---->
+    <div class="flash-container flash-container-page sticky" data-testid="flash-container"></div><!---->
+    <header class="project-home-panel js-show-on-project-root gl-mt-5"></header><!---->
+    <div class="project-page-indicator js-show-on-project-root"></div><!---->
+        <div class="project-page-layout-sidebar js-show-on-project-root gl-mt-5"></div><!---->
+        <div class="project-page-layout">
+            <div class="project-page-layout-content">
+                <div class="project-show-files">
+                    <div class="gl-flex navigation-root">
+                        <div class="gl-w-full gl-min-w-0">
+                            <div class="tree-holder gl-clearfix js-per-page gl-mt-4" data-blame-per-page="1000" id="tree-holder">
+                                <div>
+                                    <article class="file-holder limited-width-container readme-holder">
+                                        <div class="js-file-title file-title-flex-parent gl-px-4 gl-py-3">
+                                            <div class="file-header-content"><svg data-testid="doc-text-icon" role="img" aria-hidden="true" class="gl-icon s16 gl-fill-current">
+                                                <use href="{{ url_for('static', filename='gitlab/gl-icons.svg') }}#doc-text"></use></svg> <a class="gl-link"><strong>{% if title or filename %}{{ title or filename }}{% else %}README.md{% endif %}</strong></a>
+                                            </div>
+                                        </div>
+                                        <div data-testid="blob-viewer-content" itemprop="about" class="blob-viewer">
+                                            <div>
+                                                <div class="blob-viewer" data-path="{% if filename %}{{ filename }}{% else %}README.md{% endif %}" data-rich-type="markup">
+                                                    <div class="file-content js-markup-content md">
+                                                            {{ content|safe }}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% else %}
   <div id="preview-page" class="preview-page" data-autorefresh-url="{{ autorefresh_url if autorefresh_url }}">
     <main id="js-repo-pjax-container">
       <div class="clearfix new-discussion-timeline container-xl px-3 px-md-4 px-lg-5">
@@ -113,10 +172,10 @@
 
                   <div id="readme" class="Box md Box--responsive">
                     {% if title or filename %}
-                      <div class="Box-header d-flex border-bottom-0 flex-items-center flex-justify-between color-bg-default rounded-top-2">
-                        <div class="d-flex flex-items-center">
+                      <div class="Box-header d-flex border-bottom-1 flex-justify-between color-bg-default rounded-top-2 OverviewRepoFiles-module_pEDwGW_Box_2">
+                        <div class="d-flex">
                           <h2 class="Box-title">
-                            {{ title or filename }}
+                           <span class="octicon octicon-book"></span>  {{ render_backend }}: {{ title or filename }}
                           </h2>
                         </div>
                       </div>
@@ -168,4 +227,5 @@
       </div>
     </main>
   </div>
+{% endif %}
 {%- endblock -%}
