@@ -1,8 +1,10 @@
 Grip -- GitHub / GitLab Readme Instant Preview
 =====================================
 
-[![Current version on PyPI](http://img.shields.io/pypi/v/grip.svg)][pypi]
-[![Say Thanks!](https://img.shields.io/badge/Say%20Thanks-!-1EAEDB.svg)](https://saythanks.io/to/joeyespo)
+[![GLGRIP!](./artwork/glgrip-badge.svg)](https://github.com/gnanet/glgrip)
+
+
+This fork is called `glgrip` => **G** it **L** ab **G** ithub **R** eadme **I** nstant **P** review
 
 Render local readme files before sending off to GitHub / GitLab
 

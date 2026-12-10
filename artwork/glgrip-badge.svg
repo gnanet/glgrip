@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="90"
+   height="20"
+   role="img"
+   aria-label="Say Thanks: !"
+   version="1.1"
+   id="svg45"
+   sodipodi:docname="glgrip-badge.svg"
+   inkscape:version="0.92.3 (2405546, 2018-03-11)">
+  <metadata
+     id="metadata51">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title>Say Thanks: !</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs49" />
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="1533"
+     inkscape:window-height="873"
+     id="namedview47"
+     showgrid="false"
+     inkscape:zoom="6.0888889"
+     inkscape:cx="55.439633"
+     inkscape:cy="-17.096336"
+     inkscape:window-x="67"
+     inkscape:window-y="27"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g27" />
+  <title
+     id="title2">Say Thanks: !</title>
+  <filter
+     id="blur">
+    <feGaussianBlur
+       stdDeviation="16"
+       id="feGaussianBlur4" />
+  </filter>
+  <linearGradient
+     id="s"
+     x2="0"
+     y2="100%">
+    <stop
+       offset="0"
+       stop-color="#bbb"
+       stop-opacity=".1"
+       id="stop7" />
+    <stop
+       offset="1"
+       stop-opacity=".1"
+       id="stop9" />
+  </linearGradient>
+  <clipPath
+     id="r">
+    <rect
+       width="90"
+       height="20"
+       rx="3"
+       id="rect12" />
+  </clipPath>
+  <g
+     clip-path="url(#r)"
+     id="g21">
+    <rect
+       width="75"
+       height="20"
+       fill="#555"
+       id="rect15" />
+    <rect
+       x="75"
+       width="15"
+       height="20"
+       fill="#1eaedb"
+       id="rect17" />
+    <rect
+       width="90"
+       height="20"
+       fill="url(#s)"
+       id="rect19" />
+  </g>
+  <g
+     fill="#fff"
+     text-anchor="middle"
+     font-family="Verdana,Geneva,DejaVu Sans,sans-serif"
+     text-rendering="geometricPrecision"
+     font-size="110"
+     id="g43">
+    <g
+       transform="scale(.1)"
+       id="g31">
+      <g
+         aria-hidden="true"
+         fill="#010101"
+         id="g27">
+        <text
+           x="385"
+           y="150"
+           fill-opacity=".8"
+           filter="url(#blur)"
+           textLength="650"
+           id="text23">Say Thanks</text>
+        <text
+           x="385"
+           y="150"
+           fill-opacity=".3"
+           textLength="650"
+           id="text25"
+           style="-inkscape-font-specification:'Verdana, Geneva, DejaVu Sans, sans-serif, Normal';font-family:Verdana, Geneva, 'DejaVu Sans', sans-serif;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:110px;text-anchor:middle;text-align:center;writing-mode:lr;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;">
+          <tspan
+             sodipodi:role="line"
+             id="tspan860">GLGRIP</tspan>
+        </text>
+      </g>
+      <text
+         x="385"
+         y="140"
+         textLength="650"
+         id="text29"
+         style="-inkscape-font-specification:'Verdana, Geneva, DejaVu Sans, sans-serif, Normal';font-family:Verdana, Geneva, 'DejaVu Sans', sans-serif;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:110px;text-anchor:middle;text-align:center;writing-mode:lr;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;">
+        <tspan
+           sodipodi:role="line"
+           id="tspan858">GLGRIP</tspan>
+      </text>
+    </g>
+    <g
+       transform="scale(.1)"
+       id="g41">
+      <g
+         aria-hidden="true"
+         fill="#010101"
+         id="g37">
+        <text
+           x="815"
+           y="150"
+           fill-opacity=".8"
+           filter="url(#blur)"
+           textLength="50"
+           id="text33">!</text>
+        <text
+           x="815"
+           y="150"
+           fill-opacity=".3"
+           textLength="50"
+           id="text35">!</text>
+      </g>
+      <text
+         x="815"
+         y="140"
+         textLength="50"
+         id="text39">!</text>
+    </g>
+  </g>
+</svg>
