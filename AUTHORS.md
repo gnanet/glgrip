@@ -1,9 +1,11 @@
 Authors
 =======
 
-[Grip][home] is written and maintained by Joe Esposito,
-along with the following contributors:
+[Grip][home] is written and was maintained by Joe Esposito up to 2023, and got revived by Gergely Nagy ([@gnanet](https://github.com/gnanet)) in 2026,
+and kudos to the following contributors:
 
+- John Kristensen ([@jerrykan](https://github.com/jerrykan))
+- Anh Tu Mai ([@anhtumai](https://github.com/anhtumai))
 - Vlad Wing ([@vladwing](https://github.com/vladwing))
 - Ismail Badawi ([@isbadawi](https://github.com/isbadawi))
 - Joe Littlejohn ([@joelittlejohn](https://github.com/joelittlejohn))

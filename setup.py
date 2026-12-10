@@ -2,7 +2,7 @@
 Grip
 ----
 
-Render local readme files before sending off to GitHub.
+Render local readme files before sending off to GitHub / GitLab.
 
 
 Grip is easy to set up
@@ -18,7 +18,7 @@ Grip is easy to set up
 Links
 `````
 
-* `Website <http://github.com/joeyespo/grip>`_
+* `Website <http://github.com/gnanet/glgrip>`_
 
 """
 
@@ -33,16 +33,16 @@ def read(filename):
 
 setup(
     name='grip',
-    version='4.6.2',
-    description='Render local readme files before sending off to GitHub.',
+    version='4.6.3',
+    description='Render local readme files before sending off to GitHub / GitLab.',
     long_description=__doc__,
-    author='Joe Esposito',
-    author_email='joe@joeyespo.com',
-    url='http://github.com/joeyespo/grip',
+    author='Gergely Nagy, Joe Esposito',
+    author_email='gna@r-us.hu, joe@joeyespo.com',
+    url='https://github.com/gnanet/glgrip',
     license='MIT',
     platforms='any',
     packages=find_packages(),
-    package_data={'grip': ['static/*.*', 'static/octicons/*', 'templates/*']},
+    package_data={'grip': ['static/*.*', 'static/octicons/*','static/github/*','static/gitlab/*', 'templates/*']},
     install_requires=read('requirements.txt').splitlines(),
     extras_require={'tests': read('requirements-test.txt').splitlines()},
     zip_safe=False,

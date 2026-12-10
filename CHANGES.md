@@ -1,12 +1,38 @@
 Grip Changelog
 --------------
 
+#### Version 4.6.3 (2026-12-10) - [Gergely Nagy][] [@gnanet][]
+
+##### Creating tag [v4.6.3](https://github.com/gnanet/glgrip/releases/tag/v4.6.3)
+
+##### Notable changes: added support for GitLab MarkDown renderer
+
+- Updated the patch and merged the initial support for gitlab renderer [#316](https://github.com/joeyespo/grip/pull/316) - thanks, [@jerrykan][])!
+- Add: a html page that can be parsed, to let grip cache the css from `sindresorhus/github-markdown-css` repo
+- Enhancement: the dynamic retrieval of markdown css is using `docs/github-markdown-css.html` for parsed stylesheets; adding/removing of additional stylesheets is possible by editing the html's `<link>` tags
+- New: support gitlab renderer
+- New: extended settings.py allows saved configuration of renderer, api url, context
+- New: added static assets (css, svg, gif) to support the gitlab renderer
+- Enhancement: template index.html loading different set of styles for gitlab/github
+
+
+#### Version 4.6.2 (2026-12-09) - [Gergely Nagy][] [@gnanet][]
+
+##### Forked
+
+From [joeyespo/grip](https://github.com/joeyespo/grip) to [gnanet/glgrip](https://github.com/gnanet/glgrip)
+
+##### Bugs fixed
+
+- Created the tag: [v4.6.2](https://github.com/gnanet/glgrip/releases/tag/v4.6.2) under my [fork](https://github.com/gnanet/glgrip) - [@gnanet][]
+- Support for light/dark theme was missing in version 4.6.2, but was merged ([#374](https://github.com/joeyespo/grip/pull/374) - thanks, [@anhtumai][]!)
+
 
 #### Version 4.6.2 (2023-10-12)
 
 ##### Bugs fixed
 
-- Support Werkzeug 3 by using a default encoding of UTF-8 ([#377](https://github.com/joeyespo/grip/ issues/377) - thanks, [@daniel-eichinger-bl][]!)
+- Support Werkzeug 3 by using a default encoding of UTF-8 ([#377](https://github.com/joeyespo/grip/issues/377) - thanks, [@daniel-eichinger-bl][]!)
 
 
 #### Version 4.6.1 (2022-03-30)
@@ -360,7 +386,10 @@ Grip Changelog
 
 - First public preview release
 
-
+[Gergely Nagy]: https://github.com/gnanet
+[@gnanet]: https://github.com/gnanet
+[@jerrykan]: https://github.com/jerrykan
+[@anhtumai]: https://github.com/anhtumai
 [@vladwing]: https://github.com/vladwing
 [@isbadawi]: https://github.com/isbadawi
 [@joelittlejohn]: https://github.com/joelittlejohn
